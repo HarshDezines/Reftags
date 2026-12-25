@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>RefTags</AssemblyName>
+    <RootNamespace>RefTags</RootNamespace>
+    <ApplicationIcon>RefTags.ico</ApplicationIcon>
+    <Version>1.7.0</Version>
+    <Product>RefTags</Product>
+    <Company>HarshDezines</Company>
+    <Description>Character reference tags for AI video prompts</Description>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+</Project>

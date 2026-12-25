@@ -1,5 +1,5 @@
 name: Build & Release RefTags
-# Release builds are signed with the RefTags Signing certificate (repo secrets) so macOS keeps permissions across updates.
+# Mac builds are signed with the RefTags Signing certificate (repo secrets) so macOS keeps permissions across updates.
 
 on:
   push:
@@ -9,6 +9,7 @@ on:
       - "Info.plist"
       - "build.sh"
       - "icon.png"
+      - "windows/**"
       - ".github/workflows/**"
   workflow_dispatch:
 
@@ -16,7 +17,7 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  mac:
     runs-on: macos-15
     env:
       SIGNING_P12: ${{ secrets.SIGNING_P12 }}
@@ -43,7 +44,6 @@ jobs:
         run: |
           chmod +x build.sh
           CI=1 ./build.sh
-          codesign -dv build/RefTags.app 2>&1 | grep -E "Identifier|Authority|Signature" || true
           codesign -d -r- build/RefTags.app 2>&1 | tail -1
 
       - name: Zip
@@ -51,20 +51,49 @@ jobs:
           cd build
           ditto -c -k --sequesterRsrc --keepParent RefTags.app ../RefTags.zip
 
-      - name: Keep test build
-        if: github.ref != 'refs/heads/main'
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: RefTags-test-build
+          name: mac-build
           path: RefTags.zip
 
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Build single-file exe
+        shell: pwsh
+        run: |
+          dotnet publish windows/RefTags.Windows.csproj -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:EnableCompressionInSingleFile=true -p:DebugType=none -o out
+          Compress-Archive -Path out/RefTags.exe -DestinationPath RefTags-Windows.zip
+          Get-Item RefTags-Windows.zip | Select-Object Name, Length
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-build
+          path: RefTags-Windows.zip
+
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: [mac, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+
       - name: Publish release
-        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="v1.${{ github.run_number }}"
-          gh release create "$TAG" RefTags.zip \
+          gh release create "$TAG" RefTags.zip RefTags-Windows.zip -R "${{ github.repository }}" \
             --title "RefTags $TAG" \
-            --notes "**Install:** unzip, drag **RefTags** into Applications and open it.
-          First launch: System Settings → Privacy & Security → **Open Anyway**, then switch on RefTags under **Accessibility**."
+            --notes "**Mac:** download RefTags.zip, unzip, open RefTags and click Move to Applications, then allow Accessibility.
+          **Windows:** download RefTags-Windows.zip, unzip, run RefTags.exe. If Windows shows \"Windows protected your PC\", click More info → Run anyway. RefTags appears in the tray next to the clock."
