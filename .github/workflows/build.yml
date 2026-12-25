@@ -80,13 +80,20 @@ jobs:
           path: RefTags-Windows.zip
 
   release:
-    if: github.ref == 'refs/heads/main'
+    # Windows must succeed; if GitHub's Mac machines are unavailable, the last Mac build is reused.
+    if: always() && github.ref == 'refs/heads/main' && needs.windows.result == 'success'
     needs: [mac, windows]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
           merge-multiple: true
+
+      - name: Reuse last Mac build if this one didn't run
+        if: needs.mac.result != 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download -R "${{ github.repository }}" --pattern RefTags.zip --clobber
 
       - name: Publish release
         env:

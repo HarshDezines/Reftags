@@ -10,7 +10,10 @@ Made with Claude by someone with ADHD who kept forgetting to attach reference im
 
 ## ⬇️ Download
 
-**[Download RefTags.zip](https://github.com/HarshDezines/Reftags/releases/latest/download/RefTags.zip)** (macOS 13 or newer, Apple Silicon and Intel)
+- **Mac:** [Download RefTags.zip](https://github.com/HarshDezines/Reftags/releases/latest/download/RefTags.zip) (macOS 13 or newer, Apple Silicon and Intel)
+- **Windows:** [Download RefTags-Windows.zip](https://github.com/HarshDezines/Reftags/releases/latest/download/RefTags-Windows.zip) (Windows 10 or 11, 64-bit)
+
+### Mac install
 
 1. Unzip it and open **RefTags**. macOS will say it can't check the app, because it isn't from the App Store:
    go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
@@ -18,6 +21,15 @@ Made with Claude by someone with ADHD who kept forgetting to attach reference im
 3. When asked, turn on **RefTags** under **Accessibility**. It needs this to notice your tags and paste images.
 
 If the ⚠️ in the menu stays after allowing it, click it: RefTags clears the old entry and asks again.
+
+### Windows install
+
+1. Unzip it and run **RefTags.exe** (keep it somewhere permanent, e.g. Documents).
+2. If Windows shows *"Windows protected your PC"*, click **More info → Run anyway**. That happens because the app isn't from the Microsoft Store.
+3. RefTags appears in the **tray** next to the clock (click the ^ arrow if you don't see it). Tick **Start with Windows** in its menu.
+
+On Windows the shortcuts are **Ctrl+Alt+R** (save a face) and **Ctrl+Alt+V** (paste from the popup) instead of ⌃⌘R and ⌃⌘V.
+Everything else works the same, including projects and shared folders (Google Drive, Dropbox, OneDrive), even between Mac and Windows.
 
 A small person icon appears in your menu bar. That's it.
 
@@ -29,7 +41,7 @@ A small person icon appears in your menu bar. That's it.
 | Save a face from the screen | With nothing copied, press **⌃⌘R** and drag a box around any part of the screen (press ⌃⌘R again in the box to capture instead of using the clipboard) |
 | Attach one face | Type `rsherlock` anywhere → a popup appears → **⌃⌘V** |
 | Autocomplete | Type `rsh…` → pick from the suggestions with ↑ ↓ → **⌃⌘V** completes the tag and attaches the face |
-| Attach every face in a prompt | Paste a prompt that mentions `rsherlock`, `rgymma`… → popup → **⌃⌘V** |
+| Attach every face in a prompt | Paste a prompt that mentions `rsherlock`, `rgymama`… → popup → **⌃⌘V** |
 | Ignore the popup | Just keep typing, or press Esc |
 | Manage faces | Menu bar icon → **Open Library** (rename, delete, add more angles) |
 
